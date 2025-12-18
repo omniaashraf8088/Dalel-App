@@ -50,7 +50,15 @@ class AuthCubit extends Cubit<AuthState> {
         },
       );
       user = SignInModel.fromJson(response);
-      // final decodedToken = JwtDecoder.decode(user!.token); // Uncomment if JwtDecoder is imported
+       final decodedToken = JwtDecoder.decode(user!.token); 
+       CacheHelper().saveData(
+        key: ApiKey.token,
+        value:user!.token
+       );
+       CacheHelper().saveData(key:ApiKey.id,
+       value: decodedToken[
+        ApiKey.id
+       ]);
       emit(SignInSuccessState());
     } on ServiceException catch (e) {
       emit(SignInFailureState(errorMessage: e.erroeModel.errorMessage));

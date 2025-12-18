@@ -1,3 +1,4 @@
+import 'package:dalel_app/features/auth/presentation/screens/profile_screen.dart';
 import 'package:dalel_app/features/auth/presentation/screens/sign_in_screens.dart';
 import 'package:dalel_app/features/auth/presentation/screens/sign_up_screens.dart';
 import 'package:flutter/material.dart';

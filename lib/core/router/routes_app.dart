@@ -7,6 +7,7 @@ class Routes {
   static const String about = '/about';
   static const String signUp = '/signUp';
   static const String signIn = '/signIn';
+   static const String profilePic = '/profilePic';
   static const String forgetPassword = '/forgetPassword';
   static const String verficationEmailScreen = '/verficationEmailScreen';
   static const String resetPasswordScreen = '/resetPasswordScreen';

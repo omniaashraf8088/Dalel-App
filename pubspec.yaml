@@ -46,13 +46,17 @@ dependencies:
   flutter_bloc: ^8.1.6
   bloc: ^8.1.4
   meta: ^1.11.0
-
   audioplayers: ^6.5.1
   fluttertoast: ^9.0.0
+  image_picker: ^1.2.1
   supabase_auth_ui: ^0.5.5
   supabase_flutter: ^2.10.3
   cached_network_image: ^3.4.1
   flutter_svg: ^2.2.2
+  dio: ^5.9.0
+  jwt_decoder: ^2.0.1
+  geolocator: ^14.0.2
+  geocoding: ^4.0.0
 
 
 dev_dependencies:

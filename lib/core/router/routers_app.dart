@@ -11,6 +11,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) =>  SignUpScreens());
         case Routes.signIn:
         return MaterialPageRoute(builder: (_) => SignInScreens());
+         case Routes.profilePic:
+        return MaterialPageRoute(builder: (_) => ProfileScreen());
 
 
       case Routes.home:

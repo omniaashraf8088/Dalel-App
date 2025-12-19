@@ -1,9 +1,8 @@
-import 'package:dalel_app/features/auth/presentation/cubit/auth_cubit.dart'
-    as my_auth;
+import 'dart:io';
 import 'package:dalel_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:supabase_auth_ui/supabase_auth_ui.dart' hide AuthState;
+import 'package:image_picker/image_picker.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -35,42 +34,60 @@ class ProfileScreen extends StatelessWidget {
                       children: [
                         const SizedBox(height: 24),
                         Center(
-                          child: CircleAvatar(
-                            radius: 50,
-                            backgroundImage: NetworkImage(
-                              state.userModel.profilePic,
-                            ), // Replace with user image if available
-                          ),
+                          child: context.read<AuthCubit>().profilePic == null
+                              ? CircleAvatar(
+                                  radius: 50,
+                                  backgroundImage: NetworkImage(
+                                    state.userModel.profilePic,
+                                  ),
+                                )
+                              : CircleAvatar(
+                                  radius: 50,
+                                  backgroundImage: FileImage(
+                                    File(
+                                      context
+                                          .read<AuthCubit>()
+                                          .profilePic!
+                                          .path,
+                                    ),
+                                  ),
+                                ),
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          state.userModel.name, // Replace with actual user name
+                          state.userModel.name,
                           style: Theme.of(context).textTheme.headlineSmall,
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          state
-                              .userModel
-                              .email, // Replace with actual user email
+                          state.userModel.email,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 8),
-                        Text(
-                          state.userModel.number ??
-                              '', // Replace with actual user number
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
+                        // If you want to show a phone number, add it to UserModel and API first
                         const SizedBox(height: 8),
                         Text(
-                          state.userModel.address, // Replace with actual user address
+                          state.userModel.address['street'] != null
+                              ? state.userModel.address['street']
+                              : state.userModel.address.toString(),
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 24),
                         ElevatedButton.icon(
                           onPressed: () {
-                            // TODO: Implement edit profile
+                            ImagePicker()
+                                .pickImage(source: ImageSource.gallery)
+                                .then(
+                                  (value) => context
+                                      .read<AuthCubit>()
+                                      .uploadProfilePic(value!),
+                                );
                           },
-                          icon: const Icon(Icons.edit),
+                          icon: const Icon(
+                            Icons.camera_alt_sharp,
+                            color: Colors.white,
+                          ),
+
                           label: const Text('Edit Profile'),
                         ),
                         // Add more profile details here
@@ -78,7 +95,11 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                 )
-              : Container(),
+              : CircleAvatar(
+                  backgroundImage: FileImage(
+                    File(context.read<AuthCubit>().profilePic!.path),
+                  ),
+                ),
         );
       },
     );

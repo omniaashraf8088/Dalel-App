@@ -17,6 +17,7 @@ void setupLocator() {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = AppBlocObserver();
+  CacheHelper().init();
   await Supabase.initialize(
     url: 'https://xyzcompany.supabase.co',
     anonKey: 'publishable-or-anon-key',
